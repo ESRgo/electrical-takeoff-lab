@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="__PROJECT_TITLE__ — interactive calculator and study reference." />
+  <title>__PROJECT_TITLE__</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div>
+        <h1>__PROJECT_TITLE__</h1>
+        <p class="muted">Example calculator — replace with your topic's inputs and results.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="btn-reset">Reset</button>
+        <button type="button" class="btn btn-accent" id="btn-theme" aria-label="Toggle light and dark theme">Theme</button>
+      </div>
+    </header>
+
+    <section id="warnings" class="warnings" aria-live="polite" aria-label="Warnings"></section>
+
+    <main class="workspace">
+      <section class="panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Inputs</h2>
+        <form id="calc-form" class="form-grid" onsubmit="return false">
+          <label>System
+            <select id="in-system">
+              <option value="single-phase">Single-phase</option>
+              <option value="three-phase">Three-phase</option>
+            </select>
+          </label>
+          <label>Voltage (V)
+            <input id="in-volts" type="number" min="0" step="any" inputmode="decimal" />
+          </label>
+          <label>Current (A)
+            <input id="in-amps" type="number" min="0" step="any" inputmode="decimal" />
+          </label>
+          <label>Power factor
+            <input id="in-pf" type="number" min="0" max="1" step="0.01" inputmode="decimal" />
+          </label>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <dl class="results">
+          <div><dt>Apparent power (VA)</dt><dd id="out-va">—</dd></div>
+          <div><dt>Real power (W)</dt><dd id="out-watts">—</dd></div>
+          <div><dt>Load resistance (Ω)</dt><dd id="out-ohms">—</dd></div>
+        </dl>
+        <p class="formula">Formula: <code id="out-formula"></code></p>
+      </section>
+    </main>
+
+    <footer class="site-footer muted">
+      For education and reference only. Verify against the adopted code edition, local AHJ amendments, and manufacturer data.
+    </footer>
+  </div>
+</body>
+</html>

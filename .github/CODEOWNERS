@@ -1,0 +1,26 @@
+# Code Owners for __OWNER__/__PROJECT_SLUG__
+# GitHub enforces review from matching owners when "Require review from Code Owners" is enabled.
+
+# Default owner for all files
+* @__OWNER__
+
+# Branch protection, CI guards, and repository governance
+/.github/ @__OWNER__
+/.githooks/ @__OWNER__
+/CONTRIBUTING.md @__OWNER__
+/CODE_OF_CONDUCT.md @__OWNER__
+/META-DATA.md @__OWNER__
+
+# Technical references and Obsidian vault
+/CODE_REFERENCE.md @__OWNER__
+/SOURCES.md @__OWNER__
+/GLOSSARY_OF_TERMS.md @__OWNER__
+/ARCHITECTURE.md @__OWNER__
+/DESIGN.md @__OWNER__
+/vault/ @__OWNER__
+
+# Application, calculation engine, and build configuration
+/src/ @__OWNER__
+/index.html @__OWNER__
+/package.json @__OWNER__
+/vite.config.js @__OWNER__
