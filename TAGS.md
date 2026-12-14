@@ -1,6 +1,6 @@
 # Controlled Tag Registry
 
-Canonical tag taxonomy for `__PROJECT_SLUG__`. Consistent tags make filtering work across Markdown editors, Obsidian graph views, and `rg`.
+Canonical tag taxonomy for `electrical-takeoff-lab`. Consistent tags make filtering work across Markdown editors, Obsidian graph views, and `rg`.
 
 ---
 
@@ -19,19 +19,22 @@ Canonical tag taxonomy for `__PROJECT_SLUG__`. Consistent tags make filtering wo
 
 | Tag | Scope |
 | :--- | :--- |
-| *TODO* |  |
+| `#theory/takeoff` | Counting and measuring from drawings |
+| `#theory/labor-units` | Labor units and condition factors |
+| `#theory/plan-symbols` | Electrical plan symbols |
 
 ### 2. Systems & Configurations (`#system/...`)
 
 | Tag | Scope |
 | :--- | :--- |
-| *TODO* |  |
+| `#system/residential` | Dwelling branch-circuit wiring |
+| `#system/nm-cable` | NM-B cable runs and home runs |
 
 ### 3. Code & Compliance (`#code/...`)
 
 | Tag | Scope |
 | :--- | :--- |
-| *TODO* |  |
+| `#code/nec-334` | NM cable installation and support |
 
 ### 4. Practice & Tools (`#practice/...`)
 

@@ -8,7 +8,7 @@ Steps for turning a fresh copy of this template into a real project. Delete this
 bash scripts/init-template.sh
 ```
 
-It reads the owner and repository name from the `origin` remote (or asks), asks for a display title, and replaces `__OWNER__`, `__PROJECT_SLUG__` and `__PROJECT_TITLE__` in every tracked text file. Review the result with `git diff` and commit it.
+It reads the owner and repository name from the `origin` remote (or asks), asks for a display title, and replaces `ESRgo`, `electrical-takeoff-lab` and `Electrical Takeoff Lab` in every tracked text file. Review the result with `git diff` and commit it.
 
 ## 2. Things a GitHub template does not copy
 
@@ -27,11 +27,11 @@ Run these once per new repository:
 
 ## 3. Replace the example content
 
-- [ ] `src/engine/engine.js` — replace the Ohm's law example with your topic's formulas. Keep it DOM-free.
-- [ ] `tests/engine.test.js` — replace the golden vectors with hand-checked worked examples.
-- [ ] `src/app/urlConfig.js`, `src/app/controller.js`, `index.html` — match your inputs and outputs. Keep DOM IDs in sync.
-- [ ] Root docs — fill in every section marked *TODO*: `README.md`, `ARCHITECTURE.md`, `DESIGN.md`, `GLOSSARY_OF_TERMS.md`, `CODE_REFERENCE.md`, `SOURCES.md`, `META-DATA.md`, `TAGS.md`, `MILESTONES.md`.
+- [x] `src/engine/engine.js` — replace the Ohm's law example with your topic's formulas. Keep it DOM-free.
+- [x] `tests/engine.test.js` — replace the golden vectors with hand-checked worked examples.
+- [x] `src/app/urlConfig.js`, `src/app/controller.js`, `index.html` — match your inputs and outputs. Keep DOM IDs in sync.
+- [x] Root docs — fill in every section marked *TODO*: `README.md`, `ARCHITECTURE.md`, `DESIGN.md`, `GLOSSARY_OF_TERMS.md`, `CODE_REFERENCE.md`, `SOURCES.md`, `META-DATA.md`, `TAGS.md`, `MILESTONES.md`.
 - [ ] Issue form dropdowns and the PR template scope list — rename the tiers.
 - [ ] `vault/` — rename the four MOCs to your curriculum tiers and update `vault/.obsidian/bookmarks.json`.
-- [ ] `CLAUDE.md` — update the architecture section once your engine takes shape.
-- [ ] `CHANGELOG.md` — start the `[Unreleased]` log.
+- [x] `CLAUDE.md` — update the architecture section once your engine takes shape.
+- [x] `CHANGELOG.md` — start the `[Unreleased]` log.

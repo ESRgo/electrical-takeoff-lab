@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A trade-topic learning repository (__PROJECT_TITLE__) with two halves:
+A trade-topic learning repository (Electrical Takeoff Lab) with two halves:
 - **Knowledge layer:** Markdown reference docs at the root (`GLOSSARY_OF_TERMS.md`, `CODE_REFERENCE.md`, `SOURCES.md`, `TAGS.md`, etc.) plus a standalone Obsidian vault in `vault/` (open `vault/` itself in Obsidian; `vault/00_HOME.md` is the entry point).
 - **Interactive web app:** a Vite single-page calculator (`index.html` → `src/main.js`).
 
@@ -28,10 +28,14 @@ No linter is configured. Tests use the built-in `node:test` + `node:assert/stric
 
 ```
 src/main.js              imports CSS, calls initApp()
-src/app/controller.js    DOM wiring only: read inputs -> Engine.solveAll() -> render; exposes window.TemplateEngine
+src/app/controller.js    DOM wiring only: read inputs -> Engine.solveAll() -> render; exposes window.TakeoffEngine
 src/app/urlConfig.js     URL query-string codec so any calculator state is a shareable link
-src/engine/engine.js     pure, DOM-free math and rule checks (the module tests import)
+src/app/planView.js      draws a sample plan and its legend as SVG (presentation only)
+src/engine/engine.js     pure, DOM-free takeoff, labor and rule checks (the module tests import)
+src/engine/plans.js      sample floor plans as data; the answer key is derived from the symbol list
 ```
+
+Labor units, condition factors and material assemblies in `engine.js` are illustrative training values, not published labor units; keep the disclaimer in the footer and docs. The app starts with blank counts (the learner counts the plan); the engine's `DEFAULTS` hold sample plan A's answer key, which the golden vectors use.
 
 Data flow: controller reads inputs → `Engine.solveAll(state)` → one result object (module results plus `warnings[]`) → renderers. Keep the engine pure and UI-agnostic; any new calculation goes there, never in the controller.
 

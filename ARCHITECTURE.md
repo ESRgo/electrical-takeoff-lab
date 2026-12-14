@@ -1,6 +1,6 @@
 # System & Learning Repository Architecture
 
-This document defines the structure of `__PROJECT_SLUG__`, separating **authoritative knowledge**, **deterministic calculation logic**, and **presentation** (Markdown/Obsidian and the interactive web UI).
+This document defines the structure of `electrical-takeoff-lab`, separating **authoritative knowledge**, **deterministic calculation logic**, and **presentation** (Markdown/Obsidian and the interactive web UI).
 
 ---
 
@@ -32,12 +32,16 @@ The engine (`src/engine/engine.js`) must remain **pure, deterministic, and UI-ag
 
 ### Modules
 
-*TODO: one row per module. The example row describes the template's placeholder module.*
+All modules live in `src/engine/engine.js`; the sample plans are data in `src/engine/plans.js`. `src/app/planView.js` draws a plan as SVG and does no math.
 
 | Module | Inputs | Outputs | Invariants & Validation |
 | :--- | :--- | :--- | :--- |
-| `calculatePower` *(example)* | `system`, `volts`, `amps`, `powerFactor` | `va`, `watts`, `ohms`, `formula` | Reject ≤ 0 values; `powerFactor` in (0, 1] |
-| `checkContinuousLoad` *(example)* | `amps`, `breakerAmps` | `limit`, `ok`, `citation` | Citation returned as data |
+| `countPlan` | `planId` | count per item | Counts come from the plan's symbol list, so the drawing and the key can't disagree |
+| `checkCounts` | `planId`, learner counts | per-item `expected`, `entered`, `ok`; `allCorrect` | Unknown plan throws `RangeError` |
+| `takeoffCable` | counts, `avgRunFt`, circuits, `homeRunFt`, `wastePct` | per cable type `netFt`, `orderFt`, `coils` | Order feet rounded up after removing float noise |
+| `takeoffMaterials` | counts, cable result | material rows, `boxes`, `stapleCitation` | Citation returned as data |
+| `estimateLabor` | counts, cable result, `conditionId` | per-item hours, `totalHours` | Condition must exist in `CONDITIONS` |
+| `solveAll` | all inputs | everything above plus `comparison` and `warnings[]` | Counts are whole numbers ≥ 0; run > 0; waste 0–100 % |
 
 ---
 

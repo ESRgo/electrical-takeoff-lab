@@ -1,10 +1,10 @@
 ---
-title: "__PROJECT_TITLE__"
-repo: "__OWNER__/__PROJECT_SLUG__"
-domain: "TODO"
-subdomains: []
-standards: []
-audience: []
+title: "Electrical Takeoff Lab"
+repo: "ESRgo/electrical-takeoff-lab"
+domain: "Electrical estimating"
+subdomains: ["takeoff", "labor units"]
+standards: ["NFPA 70 (2023)"]
+audience: ["electrical apprentices", "estimating students"]
 difficulty_tiers:
   - "Tier 1: Fundamentals"
   - "Tier 2: Systems & Configurations"
@@ -16,22 +16,22 @@ status: "active-development"
 
 # Repository Metadata
 
-Machine- and human-readable metadata for indexing `__PROJECT_SLUG__` across Markdown knowledge bases, Obsidian vaults, and documentation pipelines.
+Machine- and human-readable metadata for indexing `electrical-takeoff-lab` across Markdown knowledge bases, Obsidian vaults, and documentation pipelines.
 
 ## Identity & Scope
 
 | Field | Value |
 | :--- | :--- |
-| **Canonical Name** | `__PROJECT_SLUG__` |
-| **Primary Purpose** | *TODO* |
-| **Primary Units** | *TODO* |
+| **Canonical Name** | `electrical-takeoff-lab` |
+| **Primary Purpose** | Plan-to-takeoff-to-labor estimating exercise |
+| **Primary Units** | each, feet, labor hours |
 
 ## Curriculum Matrix
 
 | Track | Core Artifacts | Verification Criterion |
 | :--- | :--- | :--- |
-| **Foundations** | `README.md`, `GLOSSARY_OF_TERMS.md` | *TODO* |
-| **Code Compliance** | `CODE_REFERENCE.md`, `SOURCES.md` | *TODO* |
+| **Foundations** | `README.md`, `GLOSSARY_OF_TERMS.md` | Learner counts sample plan A correctly |
+| **Code Compliance** | `CODE_REFERENCE.md`, `SOURCES.md` | Staple rule cites NEC 334.30 |
 | **Software Specification** | `ARCHITECTURE.md`, `MILESTONES.md` | Deterministic engine with golden-vector tests |
 
 ## Maintenance & Versioning Policy
