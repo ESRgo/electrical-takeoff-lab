@@ -10,7 +10,7 @@ tags:
 # MOC — Tier 3 Code & Compliance
 
 > [!info] Purpose
-> TODO: one sentence on what this tier covers. Rename this note (and its links) to fit your curriculum.
+> The code rules that change quantities, starting with NM cable support (NEC 334.30).
 
 ## Learning Objectives
 - [ ] 

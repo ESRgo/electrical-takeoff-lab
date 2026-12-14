@@ -10,20 +10,20 @@ tags:
 # MOC — Tier 1 Fundamentals
 
 > [!info] Purpose
-> TODO: one sentence on what this tier covers. Rename this note (and its links) to fit your curriculum.
+> Read plan symbols, count them, and see each symbol as an assembly of material and labor.
 
 ## Learning Objectives
 - [ ] 
 - [ ] 
 
 ## Core Concepts (`03_Concepts`)
-- 
+- [[Concept - Assemblies and Labor Units]]
 
 ## Sources & Standards (`04_Sources`)
 - [[Source - Codes, Standards and Textbooks]]
 
 ## Practice Drills (`06_Practice`)
-- 
+- [[Drill - Sample Plan A Takeoff]]
 
 ## Next Progression
 → Advance to [[MOC - Tier 2 Systems & Configurations]]

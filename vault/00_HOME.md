@@ -7,7 +7,7 @@ tags:
   - home
 ---
 
-# __PROJECT_TITLE__ — Obsidian Learning Vault
+# Electrical Takeoff Lab — Obsidian Learning Vault
 
 > [!summary] Operating Loop
 > Capture questions in `01_Inbox/`, distill atomic own-words explanations in `03_Concepts/`, organize progression in `02_MOCs/`, and prove mastery under closed-book drills in `06_Practice/`.
@@ -16,10 +16,10 @@ tags:
 
 ## Curriculum Maps of Content (`02_MOCs`)
 
-1. [[MOC - Tier 1 Fundamentals]] — TODO
-2. [[MOC - Tier 2 Systems & Configurations]] — TODO
-3. [[MOC - Tier 3 Code & Compliance]] — TODO
-4. [[MOC - Tier 4 Troubleshooting & Diagnostics]] — TODO
+1. [[MOC - Tier 1 Fundamentals]] — plan symbols, counting, assemblies
+2. [[MOC - Tier 2 Systems & Configurations]] — cable runs, home runs, waste
+3. [[MOC - Tier 3 Code & Compliance]] — NEC 334.30 cable support
+4. [[MOC - Tier 4 Troubleshooting & Diagnostics]] — checking a takeoff for misses
 
 ---
 
@@ -35,7 +35,9 @@ tags:
 
 | Quantity | Formula | Key Check |
 | :--- | :--- | :--- |
-| *TODO* |  |  |
+| Order cable | ⌈net × (1 + waste)⌉ | Round up to whole coils |
+| Staples | ⌈cable ÷ 4.5⌉ + boxes | NEC 334.30 |
+| Labor | Σ count × unit h × factor | Same counts, different factor |
 
 ---
 

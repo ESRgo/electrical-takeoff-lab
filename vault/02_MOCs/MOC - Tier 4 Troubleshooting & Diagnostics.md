@@ -10,7 +10,7 @@ tags:
 # MOC — Tier 4 Troubleshooting & Diagnostics
 
 > [!info] Purpose
-> TODO: one sentence on what this tier covers. Rename this note (and its links) to fit your curriculum.
+> Check a finished takeoff: missed symbols, odd 3-way counts, missing home runs.
 
 ## Learning Objectives
 - [ ] 

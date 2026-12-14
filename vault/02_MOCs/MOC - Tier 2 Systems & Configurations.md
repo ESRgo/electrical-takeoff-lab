@@ -10,7 +10,7 @@ tags:
 # MOC — Tier 2 Systems & Configurations
 
 > [!info] Purpose
-> TODO: one sentence on what this tier covers. Rename this note (and its links) to fit your curriculum.
+> Turn counts into cable: average runs, home runs by circuit type, waste and whole coils.
 
 ## Learning Objectives
 - [ ] 
