@@ -3,13 +3,22 @@
  * Serializes and hydrates calculator state so any setup can be shared as a link.
  * Add one PARAM_MAP entry per input; invalid values fall back to defaults.
  */
-import { SYSTEMS } from '../engine/engine.js';
+import { CONDITIONS } from '../engine/engine.js';
 
 const PARAM_MAP = [
-  { param: 'sys', key: 'system', type: 'system' },
-  { param: 'v', key: 'volts', type: 'positive' },
-  { param: 'a', key: 'amps', type: 'positive' },
-  { param: 'pf', key: 'powerFactor', type: 'fraction' },
+  { param: 'r', key: 'receptacle', type: 'count' },
+  { param: 'g', key: 'gfci', type: 'count' },
+  { param: 's1', key: 'switch1p', type: 'count' },
+  { param: 's3', key: 'switch3way', type: 'count' },
+  { param: 'f', key: 'fixture', type: 'count' },
+  { param: 'sd', key: 'smoke', type: 'count' },
+  { param: 'run', key: 'avgRunFt', type: 'positive' },
+  { param: 'rc', key: 'receptacleCircuits', type: 'count' },
+  { param: 'lc', key: 'lightingCircuits', type: 'count' },
+  { param: 'hr', key: 'homeRunFt', type: 'nonnegative' },
+  { param: 'w', key: 'wastePct', type: 'percent' },
+  { param: 'ca', key: 'conditionA', type: 'condition' },
+  { param: 'cb', key: 'conditionB', type: 'condition' },
 ];
 
 export const PARAM_KEYS = PARAM_MAP.map((entry) => entry.param);
@@ -17,16 +26,17 @@ export const PARAM_KEYS = PARAM_MAP.map((entry) => entry.param);
 function parseParamValue(raw, type) {
   if (raw === null || raw === '') return undefined;
 
-  if (type === 'system') {
-    return Object.prototype.hasOwnProperty.call(SYSTEMS, raw) ? raw : undefined;
+  if (type === 'condition') {
+    return Object.prototype.hasOwnProperty.call(CONDITIONS, raw) ? raw : undefined;
   }
 
   const num = Number(raw);
   if (!Number.isFinite(num)) return undefined;
 
+  if (type === 'count') return Number.isInteger(num) && num >= 0 ? num : undefined;
   if (type === 'positive') return num > 0 ? num : undefined;
-  if (type === 'fraction') return num > 0 && num <= 1 ? num : undefined;
-  if (type === 'finite') return num;
+  if (type === 'nonnegative') return num >= 0 ? num : undefined;
+  if (type === 'percent') return num >= 0 && num <= 100 ? num : undefined;
   return undefined;
 }
 
