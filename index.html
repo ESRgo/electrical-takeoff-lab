@@ -3,59 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="__PROJECT_TITLE__ — interactive calculator and study reference." />
-  <title>__PROJECT_TITLE__</title>
+  <meta name="description" content="Electrical Takeoff Lab — count devices on a sample floor plan, build a material takeoff, and compare labor hours under two assumptions." />
+  <title>Electrical Takeoff Lab</title>
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="site-header">
       <div>
-        <h1>__PROJECT_TITLE__</h1>
-        <p class="muted">Example calculator — replace with your topic's inputs and results.</p>
+        <h1>Electrical Takeoff Lab</h1>
+        <p class="muted">Count the plan, build the material list, and compare labor under two assumptions.</p>
       </div>
       <div class="header-actions">
-        <button type="button" class="btn" id="btn-reset">Reset</button>
+        <button type="button" class="btn" id="btn-reset">Start over</button>
         <button type="button" class="btn btn-accent" id="btn-theme" aria-label="Toggle light and dark theme">Theme</button>
       </div>
     </header>
 
     <section id="warnings" class="warnings" aria-live="polite" aria-label="Warnings"></section>
 
-    <main class="workspace">
-      <section class="panel" aria-labelledby="inputs-heading">
-        <h2 id="inputs-heading">Inputs</h2>
-        <form id="calc-form" class="form-grid" onsubmit="return false">
-          <label>System
-            <select id="in-system">
-              <option value="single-phase">Single-phase</option>
-              <option value="three-phase">Three-phase</option>
-            </select>
-          </label>
-          <label>Voltage (V)
-            <input id="in-volts" type="number" min="0" step="any" inputmode="decimal" />
-          </label>
-          <label>Current (A)
-            <input id="in-amps" type="number" min="0" step="any" inputmode="decimal" />
-          </label>
-          <label>Power factor
-            <input id="in-pf" type="number" min="0" max="1" step="0.01" inputmode="decimal" />
-          </label>
-        </form>
-      </section>
+    <form id="calc-form" onsubmit="return false">
+      <main class="workspace">
+        <section class="panel panel-wide" aria-labelledby="plan-heading">
+          <h2 id="plan-heading">1. Count the plan</h2>
+          <p class="muted" id="plan-label"></p>
+          <div class="plan-wrap">
+            <svg id="plan-svg" role="img" aria-labelledby="plan-label"></svg>
+            <ul id="plan-legend" class="legend" aria-label="Symbol legend"></ul>
+          </div>
 
-      <section class="panel" aria-labelledby="results-heading">
-        <h2 id="results-heading">Results</h2>
-        <dl class="results">
-          <div><dt>Apparent power (VA)</dt><dd id="out-va">—</dd></div>
-          <div><dt>Real power (W)</dt><dd id="out-watts">—</dd></div>
-          <div><dt>Load resistance (Ω)</dt><dd id="out-ohms">—</dd></div>
-        </dl>
-        <p class="formula">Formula: <code id="out-formula"></code></p>
-      </section>
-    </main>
+          <div class="form-grid count-grid">
+            <label>Duplex receptacles <input id="in-receptacle" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <label>GFCI receptacles <input id="in-gfci" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <label>Single-pole switches <input id="in-switch1p" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <label>3-way switches <input id="in-switch3way" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <label>Ceiling light outlets <input id="in-fixture" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <label>Smoke alarms <input id="in-smoke" type="number" min="0" step="1" inputmode="numeric" /></label>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn-accent" id="btn-check">Check my counts</button>
+            <button type="button" class="btn" id="btn-answer">Fill in answer key</button>
+          </div>
+          <div id="count-check" class="count-check" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="assume-heading">
+          <h2 id="assume-heading">2. Assumptions</h2>
+          <div class="form-grid">
+            <label>Average cable run per device (ft) <input id="in-avgRunFt" type="number" min="0" step="any" inputmode="decimal" /></label>
+            <label>Receptacle circuits (12/2 home runs) <input id="in-receptacleCircuits" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <label>Lighting circuits (14/2 home runs) <input id="in-lightingCircuits" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <label>Home run length to panel (ft) <input id="in-homeRunFt" type="number" min="0" step="any" inputmode="decimal" /></label>
+            <label>Cable waste allowance (%) <input id="in-wastePct" type="number" min="0" max="100" step="1" inputmode="decimal" /></label>
+            <label>Labor assumption A <select id="in-conditionA"></select></label>
+            <label>Labor assumption B <select id="in-conditionB"></select></label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="mat-heading">
+          <h2 id="mat-heading">3. Material takeoff</h2>
+          <table class="data-table">
+            <thead><tr><th scope="col">Cable</th><th scope="col" class="num">Net ft</th><th scope="col" class="num">Order ft</th><th scope="col" class="num">Coils</th></tr></thead>
+            <tbody id="out-cable"></tbody>
+          </table>
+          <table class="data-table">
+            <thead><tr><th scope="col">Material</th><th scope="col" class="num">Qty</th></tr></thead>
+            <tbody id="out-materials"></tbody>
+          </table>
+          <p class="muted small" id="out-staple-cite"></p>
+        </section>
+
+        <section class="panel panel-wide" aria-labelledby="labor-heading">
+          <h2 id="labor-heading">4. Labor comparison</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col" class="num">Qty</th>
+                  <th scope="col" class="num">Unit h</th>
+                  <th scope="col" class="num" id="out-head-a">A</th>
+                  <th scope="col" class="num" id="out-head-b">B</th>
+                </tr>
+              </thead>
+              <tbody id="out-labor"></tbody>
+              <tfoot>
+                <tr><th scope="row" colspan="3">Total hours</th><td class="num" id="out-total-a">—</td><td class="num" id="out-total-b">—</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <dl class="results">
+            <div><dt>Difference, B − A</dt><dd id="out-diff">—</dd></div>
+          </dl>
+        </section>
+      </main>
+    </form>
 
     <footer class="site-footer muted">
+      Labor units, condition factors and assemblies are illustrative training values, not published labor units.
       For education and reference only. Verify against the adopted code edition, local AHJ amendments, and manufacturer data.
     </footer>
   </div>

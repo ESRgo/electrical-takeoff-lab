@@ -1,5 +1,5 @@
 /* ==========================================================================
-   __PROJECT_TITLE__ — Stylesheet
+   Electrical Takeoff Lab — Stylesheet
    Design tokens live on :root; [data-theme='light'] overrides them.
    ========================================================================== */
 
@@ -118,3 +118,49 @@ body {
 .alert-info { background: var(--info-bg); border-color: var(--info); }
 
 .site-footer { margin-top: 24px; font-size: 0.85rem; }
+
+/* ==========================================================================
+   Takeoff lab
+   ========================================================================== */
+
+#calc-form { margin: 0; }
+.panel-wide { grid-column: 1 / -1; }
+.small { font-size: 0.85rem; margin-top: 8px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.count-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 12px; }
+
+.plan-wrap { display: grid; gap: 12px; grid-template-columns: minmax(0, 3fr) minmax(160px, 1fr); align-items: start; margin-top: 8px; }
+@media (max-width: 640px) { .plan-wrap { grid-template-columns: 1fr; } }
+
+#plan-svg { width: 100%; height: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; }
+#plan-svg .walls rect { fill: none; stroke: var(--text); stroke-width: 4; }
+#plan-svg .doors line { stroke: var(--bg-input); stroke-width: 6; }
+#plan-svg .room-labels text { fill: var(--text-muted); font-size: 13px; text-anchor: middle; font-family: var(--font-sans); }
+
+.sym circle, .sym line { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.sym text { fill: var(--accent); text-anchor: middle; font-family: var(--font-sans); font-weight: 700; }
+.sym .sym-letter { font-size: 15px; }
+.sym .sym-small { font-size: 8px; }
+.sym .sym-label { font-size: 8px; }
+
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9rem; color: var(--text-muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+
+.count-check { margin-top: 12px; }
+.count-check:empty { display: none; }
+.count-check .alert { margin: 0 0 8px; }
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px; }
+.check-list .ok { color: var(--text-muted); }
+.check-list .miss { color: var(--warn); font-weight: 600; }
+
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 0.92rem; }
+.data-table th, .data-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.data-table thead th { color: var(--text-muted); font-weight: 600; }
+.data-table .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table tfoot th, .data-table tfoot td { font-weight: 700; border-bottom: none; }
+
+/* Inputs fill their grid cell instead of overflowing it. */
+.form-grid input, .form-grid select { width: 100%; min-width: 0; }
+.data-table td:first-child { min-width: 7em; }
