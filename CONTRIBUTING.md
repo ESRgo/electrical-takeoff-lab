@@ -1,6 +1,6 @@
 # Contributing Guidelines
 
-Thank you for helping improve `__PROJECT_SLUG__`. Because this repository is used by apprentices, tradespeople, and students, **technical accuracy, safety, and clean Git history** are non-negotiable.
+Thank you for helping improve `electrical-takeoff-lab`. Because this repository is used by apprentices, tradespeople, and students, **technical accuracy, safety, and clean Git history** are non-negotiable.
 
 ---
 

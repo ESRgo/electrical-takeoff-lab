@@ -20,7 +20,7 @@ Report it privately through GitHub:
 2. Select **Report a vulnerability**.
 3. Describe the problem, how to reproduce it, and what an attacker could do with it.
 
-Direct link: <https://github.com/__OWNER__/__PROJECT_SLUG__/security/advisories/new>
+Direct link: <https://github.com/ESRgo/electrical-takeoff-lab/security/advisories/new>
 
 This is a one-person project, so response times are best effort. The aim is to:
 

@@ -1,10 +1,10 @@
 {
-  "name": "__PROJECT_SLUG__",
+  "name": "electrical-takeoff-lab",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
   "type": "module",
-  "description": "__PROJECT_TITLE__ — interactive calculator, reference docs, and Obsidian study vault.",
+  "description": "Electrical Takeoff Lab — interactive calculator, reference docs, and Obsidian study vault.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

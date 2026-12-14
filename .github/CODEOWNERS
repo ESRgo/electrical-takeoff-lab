@@ -1,26 +1,26 @@
-# Code Owners for __OWNER__/__PROJECT_SLUG__
+# Code Owners for ESRgo/electrical-takeoff-lab
 # GitHub enforces review from matching owners when "Require review from Code Owners" is enabled.
 
 # Default owner for all files
-* @__OWNER__
+* @ESRgo
 
 # Branch protection, CI guards, and repository governance
-/.github/ @__OWNER__
-/.githooks/ @__OWNER__
-/CONTRIBUTING.md @__OWNER__
-/CODE_OF_CONDUCT.md @__OWNER__
-/META-DATA.md @__OWNER__
+/.github/ @ESRgo
+/.githooks/ @ESRgo
+/CONTRIBUTING.md @ESRgo
+/CODE_OF_CONDUCT.md @ESRgo
+/META-DATA.md @ESRgo
 
 # Technical references and Obsidian vault
-/CODE_REFERENCE.md @__OWNER__
-/SOURCES.md @__OWNER__
-/GLOSSARY_OF_TERMS.md @__OWNER__
-/ARCHITECTURE.md @__OWNER__
-/DESIGN.md @__OWNER__
-/vault/ @__OWNER__
+/CODE_REFERENCE.md @ESRgo
+/SOURCES.md @ESRgo
+/GLOSSARY_OF_TERMS.md @ESRgo
+/ARCHITECTURE.md @ESRgo
+/DESIGN.md @ESRgo
+/vault/ @ESRgo
 
 # Application, calculation engine, and build configuration
-/src/ @__OWNER__
-/index.html @__OWNER__
-/package.json @__OWNER__
-/vite.config.js @__OWNER__
+/src/ @ESRgo
+/index.html @ESRgo
+/package.json @ESRgo
+/vite.config.js @ESRgo
